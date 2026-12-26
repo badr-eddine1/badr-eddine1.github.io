@@ -280,7 +280,7 @@
           </div>
           <div class="stats-row">
             <div class="stat">
-              <div class="stat-num">8</div>
+              <div class="stat-num">10</div>
               <div class="stat-label lang-fr">Projets IA livrés</div>
               <div class="stat-label lang-en">AI projects shipped</div>
             </div>
@@ -607,6 +607,34 @@
         <p class="proj-desc lang-fr">Pipeline de données pour 4 jeux d'échographies fœtales (HC18, FETAL_PLANES_DB, ACOUSLIC-AI, jeu africain) : catalogue versionné, téléchargement automatisé avec vérification MD5, découpages train/val/test groupés par patiente. Suivi des expériences (MLflow), export des modèles vers ONNX, notebook d'entraînement GPU pour l'équipe, et pipeline CI (GitHub Actions) avec audit de sécurité.</p>
         <p class="proj-desc lang-en">Data pipeline for 4 fetal-ultrasound datasets (HC18, FETAL_PLANES_DB, ACOUSLIC-AI, an African dataset): versioned catalog, automated download with MD5 verification, patient-grouped train/val/test splits. Experiment tracking (MLflow), model export to ONNX, a GPU training notebook for the team, and a CI pipeline (GitHub Actions) with security auditing.</p>
         <div class="tag-row"><span class="tag">DVC</span><span class="tag">MLflow</span><span class="tag">ONNX</span><span class="tag">PyTorch</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num mono lang-fr">P.09 — LLM · BUSINESS INTELLIGENCE</div>
+        <div class="proj-num mono lang-en">P.09 — LLM · BUSINESS INTELLIGENCE</div>
+        <div class="proj-title lang-fr">Copilote ONMT — assistant data en langage naturel</div>
+        <div class="proj-title lang-en">Copilote ONMT — natural-language data assistant</div>
+        <div class="proj-org lang-fr">Projet d'équipe — pipeline CI/CD</div>
+        <div class="proj-org lang-en">Team project — CI/CD pipeline</div>
+        <p class="proj-desc lang-fr">Application text-to-SQL pour l'Office National Marocain du Tourisme : question posée en français ou en darija, traduite en requête SQL contrôlée sur un entrepôt DuckDB (12 tables), avec LLM local (Ollama, qwen2.5-coder:3b), contrôle d'accès par profil (RBAC) et journal d'audit chaîné. Ma contribution : le pipeline CI/CD (GitHub Actions) — tests automatisés, qualité de code (Ruff, Black), analyse SonarQube et validation avant mise en ligne sur Azure.</p>
+        <p class="proj-desc lang-en">Text-to-SQL copilot for the Moroccan National Tourism Office: questions asked in French or Darija are turned into controlled SQL queries over a DuckDB warehouse (12 tables), backed by a local LLM (Ollama, qwen2.5-coder:3b), role-based access control and a tamper-evident audit log. My contribution: the CI/CD pipeline (GitHub Actions) — automated tests, code quality (Ruff, Black), SonarQube analysis and pre-deployment validation on Azure.</p>
+        <div class="proj-metric mono lang-fr">~300 tests automatisés exécutés en continu avant déploiement</div>
+        <div class="proj-metric mono lang-en">~300 automated tests run continuously before deployment</div>
+        <div class="tag-row"><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span><span class="tag">Pytest</span><span class="tag">Ruff / Black</span><span class="tag">SonarQube</span><span class="tag">Docker</span><span class="tag">Azure</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num mono lang-fr">P.10 — RECHERCHE · IMAGERIE MÉDICALE</div>
+        <div class="proj-num mono lang-en">P.10 — RESEARCH · MEDICAL IMAGING</div>
+        <div class="proj-title lang-fr">MedRestore Gen — débruitage d'images CT par diffusion</div>
+        <div class="proj-title lang-en">MedRestore Gen — CT image denoising via diffusion</div>
+        <div class="proj-org lang-fr">Projet de recherche d'équipe — prétraitement des données &amp; modèle baseline</div>
+        <div class="proj-org lang-en">Team research project — data preprocessing &amp; baseline model</div>
+        <p class="proj-desc lang-fr">Étude du débruitage d'images CT à faible dose sur 99 patients : pipeline reproductible (chargement DICOM, conversion en unités Hounsfield, fenêtrage [-1000, 1000], normalisation, découpage en patchs 128²), puis comparaison d'un modèle baseline avec une diffusion conditionnelle résiduelle (U-Net + DDPM) et d'une variante à préservation des contours (perte Sobel). Ma contribution : le pipeline de préparation des données et la Version A (modèle baseline).</p>
+        <p class="proj-desc lang-en">Research on low-dose CT image denoising over 99 patients: a reproducible pipeline (DICOM loading, Hounsfield-unit conversion, [-1000, 1000] windowing, normalization, 128² patch extraction), comparing a baseline model with a conditional residual diffusion model (U-Net + DDPM) and an edge-preserving variant (Sobel loss). My contribution: the data-preparation pipeline and Version A (the baseline model).</p>
+        <div class="proj-metric mono lang-fr">Baseline (validation) : PSNR 29,79 dB — SSIM 0,70 — RMSE 0,032</div>
+        <div class="proj-metric mono lang-en">Baseline (validation): PSNR 29.79 dB — SSIM 0.70 — RMSE 0.032</div>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">DICOM</span><span class="tag">U-Net</span><span class="tag">DDPM</span><span class="tag">Diffusion models</span></div>
       </div>
 
     </div>
