@@ -29,13 +29,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('badr-portfolio-theme');
+    if(t === 'light' || t === 'dark'){ document.documentElement.setAttribute('data-theme', t); }
+    var l = localStorage.getItem('badr-portfolio-lang');
+    if(l === 'en'){ document.documentElement.setAttribute('data-lang', 'en'); }
+  }catch(e){}
+})();
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Badr-Eddine Ait Ben Ijja",
   "url": "https://badr-eddine1.github.io/",
-  "image": "https://badr-eddine1.github.io/photo.png",
+  "image": "https://badr-eddine1.github.io/photo.jpg",
   "jobTitle": "AI & Data Science Engineering Student",
   "description": "Étudiant ingénieur en Intelligence Artificielle et Data Science, spécialisé dans les pipelines de scraping, le scoring par IA, les chatbots RAG et les modèles de machine learning.",
   "alumniOf": {
@@ -47,6 +58,7 @@
     "addressLocality": "Marrakech",
     "addressCountry": "MA"
   },
+  "knowsLanguage": ["ar", "fr", "en"],
   "sameAs": [
     "https://www.linkedin.com/in/badr-eddine-ait-ben-ijja-6a321a283/",
     "https://github.com/badr-eddine1"
@@ -69,8 +81,20 @@
     <div class="nav-controls">
       <button id="lang-toggle" class="icon-btn mono" type="button" aria-label="Switch language" title="Français / English">EN</button>
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="Basculer le thème clair/sombre" title="Thème clair / sombre">◐</button>
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" title="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
+  <nav class="mobile-links" id="mobile-links">
+    <a href="#profil" class="lang-fr">Profil</a><a href="#profil" class="lang-en">Profile</a>
+    <a href="#experience" class="lang-fr">Expérience</a><a href="#experience" class="lang-en">Experience</a>
+    <a href="#projets" class="lang-fr">Projets</a><a href="#projets" class="lang-en">Projects</a>
+    <a href="#competences" class="lang-fr">Compétences</a><a href="#competences" class="lang-en">Skills</a>
+    <a href="#formation" class="lang-fr">Formation</a><a href="#formation" class="lang-en">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="scroll-progress" id="scroll-progress"></div>
 </header>
 
   <section class="hero-cover" id="profil">
@@ -238,8 +262,8 @@
             <span class="lang-en">AI &amp; Data Science Engineer — 5th-year student</span>
           </div>
           <h1 class="hero-name display">Badr-Eddine<br><em>Ait Ben Ijja</em></h1>
-          <p class="hero-desc lang-fr">J'aime concevoir des systèmes d'IA qui tournent vraiment en production — pas seulement des modèles entraînés dans un notebook, mais des produits complets&nbsp;: pipelines de scraping automatisés, scoring par IA, chatbots RAG multilingues, modèles de classification et de prédiction, du prototype jusqu'au déploiement. Actuellement en 5ème année à l'EMSI Marrakech, je recherche un stage de fin d'études (PFE) de 6 mois pour continuer à construire ce type de solutions au sein d'une équipe expérimentée.</p>
-          <p class="hero-desc lang-en">I love designing AI systems that actually run in production — not just models trained in a notebook, but complete products: automated scraping pipelines, AI scoring, multilingual RAG chatbots, classification and prediction models, from prototype to deployment. Now in my 5th year at EMSI Marrakech, I'm looking for a 6-month final-year internship (PFE) to keep building this kind of solution within an experienced team.</p>
+          <p class="hero-desc lang-fr">J'aime concevoir des systèmes d'IA qui tournent vraiment en production — pas seulement des modèles entraînés dans un notebook, mais des produits complets&nbsp;: génération de contenu par IA générative évaluée automatiquement, pipelines de scraping autonomes, scoring par IA, chatbots RAG multilingues, modèles de classification et de prédiction, du prototype jusqu'au déploiement. Actuellement en 5ème année à l'EMSI Marrakech, je recherche un stage de fin d'études (PFE) de 4 à 5 mois pour continuer à construire ce type de solutions au sein d'une équipe expérimentée.</p>
+          <p class="hero-desc lang-en">I love designing AI systems that actually run in production — not just models trained in a notebook, but complete products: generative-AI content pipelines with automatic evaluation, autonomous scraping pipelines, AI scoring, multilingual RAG chatbots, classification and prediction models, from prototype to deployment. Now in my 5th year at EMSI Marrakech, I'm looking for a 4- to 5-month final-year internship (PFE) to keep building this kind of solution within an experienced team.</p>
           <div class="hero-meta">
             <span class="lang-fr">📍 <b>Mhamid, Marrakech</b> — mobilité nationale</span>
             <span class="lang-en">📍 <b>Mhamid, Marrakech</b> — nationwide mobility</span>
@@ -256,7 +280,7 @@
           </div>
           <div class="stats-row">
             <div class="stat">
-              <div class="stat-num">6</div>
+              <div class="stat-num">8</div>
               <div class="stat-label lang-fr">Projets IA livrés</div>
               <div class="stat-label lang-en">AI projects shipped</div>
             </div>
@@ -278,7 +302,7 @@
           </div>
         </div>
         <div class="hero-photo-col">
-          <div class="hero-photo"><img src="photo.png" alt="Badr-Eddine Ait Ben Ijja"></div>
+          <div class="hero-photo"><img src="photo.jpg" alt="Badr-Eddine Ait Ben Ijja" width="380" height="380" fetchpriority="high"></div>
         </div>
       </div>
     </div>
@@ -291,52 +315,30 @@
     <div class="sheet-index"><span class="lang-fr">Note de synthèse</span><span class="lang-en">Summary note</span></div>
     <h2 class="section-title display lang-fr">À propos</h2>
     <h2 class="section-title display lang-en">About</h2>
-    <p class="about-text lang-fr">Étudiant en <strong>5ème année</strong> du cycle d'ingénieur en Intelligence Artificielle et Science des Données à l'<strong>EMSI Marrakech</strong>, je me spécialise dans la construction de systèmes IA complets — pas seulement des modèles entraînés en Jupyter, mais des produits qui tournent en continu, scrapent des sources réelles, appellent des LLM en production et notifient de vraies personnes. Mon stage chez <strong>Ecodelta</strong> et mon chatbot RAG pour l'<strong>ONDA</strong> illustrent cette approche : partir d'un besoin métier concret et livrer un système déployé, du scraping jusqu'à l'interface. Je recherche aujourd'hui un <strong>stage de fin d'études (PFE)</strong> de 6 mois pour continuer à construire ce type de solutions dans une équipe expérimentée.</p>
-    <p class="about-text lang-en">A <strong>5th-year</strong> engineering student in Artificial Intelligence and Data Science at <strong>EMSI Marrakech</strong>, I specialize in building complete AI systems — not just models trained in a notebook, but products that run continuously, scrape real sources, call LLMs in production, and notify real people. My internship at <strong>Ecodelta</strong> and my RAG chatbot for <strong>ONDA</strong> illustrate this approach: start from a real business need and ship a deployed system, from scraping to interface. I'm now looking for a 6-month <strong>final-year internship (PFE)</strong> to keep building this kind of solution within an experienced team.</p>
+    <p class="about-text lang-fr">Étudiant en <strong>5ème année</strong> du cycle d'ingénieur en Intelligence Artificielle et Science des Données à l'<strong>EMSI Marrakech</strong>, je me spécialise dans la construction de systèmes IA complets — pas seulement des modèles entraînés en Jupyter, mais des produits qui tournent en continu, scrapent des sources réelles, appellent des LLM en production et notifient de vraies personnes. Mon stage chez <strong>Ecodelta</strong> et mon chatbot RAG pour l'<strong>ONDA</strong> illustrent cette approche : partir d'un besoin métier concret et livrer un système déployé, du scraping jusqu'à l'interface. Je recherche aujourd'hui un <strong>stage de fin d'études (PFE)</strong> de 4 à 5 mois pour continuer à construire ce type de solutions dans une équipe expérimentée.</p>
+    <p class="about-text lang-en">A <strong>5th-year</strong> engineering student in Artificial Intelligence and Data Science at <strong>EMSI Marrakech</strong>, I specialize in building complete AI systems — not just models trained in a notebook, but products that run continuously, scrape real sources, call LLMs in production, and notify real people. My internship at <strong>Ecodelta</strong> and my RAG chatbot for <strong>ONDA</strong> illustrate this approach: start from a real business need and ship a deployed system, from scraping to interface. I'm now looking for a 4- to 5-month <strong>final-year internship (PFE)</strong> to keep building this kind of solution within an experienced team.</p>
     <div class="diagram">
-      <svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ecodelta pipeline diagram">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path>
-          </marker>
-        </defs>
-        <line x1="120" y1="95" x2="1080" y2="95" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="2 6"></line>
-
-        <line x1="150" y1="95" x2="290" y2="95" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"></line>
-        <line x1="370" y1="95" x2="510" y2="95" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"></line>
-        <line x1="590" y1="95" x2="730" y2="95" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"></line>
-        <line x1="810" y1="95" x2="950" y2="95" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"></line>
-
-        <g>
-          <circle cx="80" cy="95" r="46" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
-          <text x="80" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)" font-weight="600">marchespublics</text>
-          <text x="80" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">.gov.ma</text>
-        </g>
-
-        <g>
-          <circle cx="330" cy="95" r="46" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
-          <text x="330" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)" font-weight="600">Scraper</text>
-          <text x="330" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Playwright</text>
-        </g>
-
-        <g>
-          <circle cx="550" cy="95" r="46" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
-          <text x="550" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)" font-weight="600">Scoring IA</text>
-          <text x="550" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">GPT-4o-mini</text>
-        </g>
-
-        <g>
-          <circle cx="770" cy="95" r="46" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
-          <text x="770" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)" font-weight="600">Notification</text>
-          <text x="770" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">SMTP</text>
-        </g>
-
-        <g>
-          <circle cx="1010" cy="95" r="46" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"></circle>
-          <text x="1010" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fff" font-weight="600">API REST</text>
-          <text x="1010" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fff">FastAPI</text>
-        </g>
-      </svg>
+      <div class="pipeline" role="img" aria-label="Ecodelta pipeline: marchespublics.gov.ma, Scraper Playwright, Scoring IA GPT-4o-mini, Notification SMTP, API REST FastAPI">
+        <div class="pipe-step">
+          <div class="pipe-circle"><span class="pipe-title">marchespublics</span><span class="pipe-sub">.gov.ma</span></div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <div class="pipe-circle"><span class="pipe-title">Scraper</span><span class="pipe-sub">Playwright</span></div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <div class="pipe-circle"><span class="pipe-title">Scoring IA</span><span class="pipe-sub">GPT-4o-mini</span></div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <div class="pipe-circle"><span class="pipe-title">Notification</span><span class="pipe-sub">SMTP</span></div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <div class="pipe-circle pipe-circle-final"><span class="pipe-title">API REST</span><span class="pipe-sub">FastAPI</span></div>
+        </div>
+      </div>
       <div class="diagram-caption mono">
         <span class="lang-fr">Pipeline Ecodelta — collecte automatisée, scoring par IA, notification et exposition via API, orchestrés en continu (APScheduler, cycle 10&nbsp;min).</span>
         <span class="lang-en">Ecodelta pipeline — automated collection, AI scoring, notification and API exposure, continuously orchestrated (APScheduler, 10-min cycle).</span>
@@ -354,22 +356,22 @@
       <div class="tl-item current">
         <div class="tl-dot"></div>
         <div class="tl-main">
-          <div class="tl-date"><span class="lang-fr">2025 — 2026 · EN COURS</span><span class="lang-en">2025 — 2026 · ONGOING</span></div>
+          <div class="tl-date"><span class="lang-fr">2025 — PRÉSENT · STAGE PUIS FREELANCE</span><span class="lang-en">2025 — PRESENT · INTERNSHIP, THEN FREELANCE</span></div>
           <div class="tl-title lang-fr">Plateforme de veille intelligente des appels d'offres</div>
           <div class="tl-title lang-en">Intelligent public tender monitoring platform</div>
-          <div class="tl-org lang-fr">Stage — Ecodelta, Rabat</div>
-          <div class="tl-org lang-en">Internship — Ecodelta, Rabat</div>
+          <div class="tl-org lang-fr">Stage puis Freelance — Ecodelta, Rabat</div>
+          <div class="tl-org lang-en">Internship then Freelance — Ecodelta, Rabat</div>
           <ul class="tl-desc lang-fr">
-            <li>Scraper (Playwright) collectant automatiquement les appels d'offres publics marocains sur marchespublics.gov.ma, filtrés par domaines d'activité.</li>
-            <li>Scoring par IA (OpenAI GPT-4o-mini) évaluant la pertinence de chaque appel d'offres avec justification, alimentant une base PostgreSQL commune.</li>
-            <li>Pipeline de surveillance automatique (APScheduler, cycle 10 min) avec notification email dès détection d'un appel d'offres pertinent.</li>
-            <li>API REST (FastAPI, 10+ endpoints) et interface web (React + Vite) pour la gestion des clients, produits et devis.</li>
+            <li>Plateforme complète de veille des marchés publics, catalogue produits et devis pour une PME, industrialisée en 4 services Docker (API, robot, frontend, base).</li>
+            <li>Robot de veille (Playwright) sur marchespublics.gov.ma : filtrage par mots-clés sur l'objet de l'appel d'offres, réduisant 878 résultats à 11 AO réellement pertinents, avec scoring par IA (OpenAI GPT-4o-mini) et e-mail récapitulatif automatique.</li>
+            <li>Authentification JWT avec gestion des droits par rôle (gérant, commercial, administratif), API REST (FastAPI, 10+ endpoints) et interface web (React + Vite).</li>
+            <li>Industrialisation : script de déploiement avec sauvegarde préalable, tests de fumée (24/24) et retour arrière automatique ; environnements de test et de production séparés, avec validation obligatoire avant mise en production.</li>
           </ul>
           <ul class="tl-desc lang-en">
-            <li>Scraper (Playwright) automatically collecting Moroccan public tenders from marchespublics.gov.ma, filtered by relevant business domains.</li>
-            <li>AI scoring (OpenAI GPT-4o-mini) rating the relevance of each tender with a justification, feeding a shared PostgreSQL database.</li>
-            <li>Automated monitoring pipeline (APScheduler, 10-min cycle) with email notification as soon as a relevant tender is detected.</li>
-            <li>REST API (FastAPI, 10+ endpoints) and web interface (React + Vite) for managing clients, products, and quotes.</li>
+            <li>Complete public-tender monitoring, product catalog and quoting platform for an SME, industrialized into 4 Docker services (API, scraper, frontend, database).</li>
+            <li>Monitoring scraper (Playwright) on marchespublics.gov.ma: keyword filtering on each tender's subject, narrowing 878 results down to 11 genuinely relevant tenders, with AI scoring (OpenAI GPT-4o-mini) and an automatic summary email.</li>
+            <li>JWT authentication with role-based access (manager, sales, admin), REST API (FastAPI, 10+ endpoints) and web interface (React + Vite).</li>
+            <li>Industrialization: deployment script with prior backup, smoke tests (24/24) and automatic rollback; separate test and production environments, with mandatory validation before going live.</li>
           </ul>
         </div>
         <div class="tl-side">
@@ -448,8 +450,52 @@
         <span class="badge-new mono lang-fr">Nouveau</span>
         <span class="badge-new mono lang-en">New</span>
         <div>
-          <div class="proj-num mono lang-fr">P.01 — RAG · MULTILINGUE</div>
-          <div class="proj-num mono lang-en">P.01 — RAG · MULTILINGUAL</div>
+          <div class="proj-num mono lang-fr">P.01 — GÉNÉRATIF · ÉVALUATION LLM</div>
+          <div class="proj-num mono lang-en">P.01 — GENERATIVE · LLM EVALUATION</div>
+          <div class="proj-title lang-fr">MarketGen AI — génération de contenu marketing par IA pour PME marocaines</div>
+          <div class="proj-title lang-en">MarketGen AI — AI-generated marketing content for Moroccan SMEs</div>
+          <div class="proj-org lang-fr">Projet personnel — plateforme web complète</div>
+          <div class="proj-org lang-en">Personal project — full web platform</div>
+          <p class="proj-desc lang-fr">Plateforme de génération de contenu marketing (publications, slogans, descriptions, scripts vidéo, légendes) adaptée à l'identité de marque, en français, arabe, darija et anglais, pour Instagram, Facebook, LinkedIn et TikTok. Génération LLM à sortie JSON structurée avec régénération automatique, mémoire de marque par RAG, garde-fous contre les allégations trompeuses, prédiction d'engagement par Machine Learning, agent de planification de campagnes avec validation humaine, et analyse de photo produit par vision multimodale — le tout évalué automatiquement par un LLM juge.</p>
+          <p class="proj-desc lang-en">Marketing-content generation platform (posts, taglines, descriptions, video scripts, captions) adapted to brand identity, in French, Arabic, Darija and English, for Instagram, Facebook, LinkedIn and TikTok. LLM generation with structured JSON output and automatic regeneration, brand memory via RAG, guardrails against misleading claims, Machine-Learning engagement prediction, a campaign-planning agent with human validation, and multimodal vision analysis of product photos — all automatically scored by an LLM-as-judge.</p>
+          <div class="tag-row" style="margin-bottom:14px;">
+            <span class="tag">FastAPI</span><span class="tag">Next.js / React</span><span class="tag">Gemini API</span><span class="tag">RAG</span><span class="tag">LLM-as-judge</span><span class="tag">SQLAlchemy</span>
+          </div>
+          <div class="proj-metric mono lang-fr">8,9/10 note LLM juge — AUC 0,576 (6 740 posts)</div>
+          <div class="proj-metric mono lang-en">8.9/10 LLM-judge score — AUC 0.576 (6,740 posts)</div>
+        </div>
+        <div class="feat-visual">
+          <div class="mono lang-fr" style="color:var(--ink);margin-bottom:8px;">FLUX DE GÉNÉRATION</div>
+          <div class="mono lang-en" style="color:var(--ink);margin-bottom:8px;">GENERATION FLOW</div>
+          <div class="flow lang-fr">
+            <span>Brief marque (RAG)</span>
+            <span class="arrow">↓ génération LLM (JSON)</span>
+            <span>Contenu multi-plateforme</span>
+            <span class="arrow">↓ évaluation</span>
+            <span>LLM juge + garde-fous</span>
+            <span class="arrow">↓ score d'engagement</span>
+            <span>Modèle ML (6 740 posts)</span>
+            <span class="arrow">↓ validation</span>
+            <span>Agent de planification — humain dans la boucle</span>
+          </div>
+          <div class="flow lang-en">
+            <span>Brand brief (RAG)</span>
+            <span class="arrow">↓ LLM generation (JSON)</span>
+            <span>Multi-platform content</span>
+            <span class="arrow">↓ evaluation</span>
+            <span>LLM-as-judge + guardrails</span>
+            <span class="arrow">↓ engagement score</span>
+            <span>ML model (6,740 posts)</span>
+            <span class="arrow">↓ validation</span>
+            <span>Planning agent — human in the loop</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card featured">
+        <div>
+          <div class="proj-num mono lang-fr">P.02 — RAG · MULTILINGUE</div>
+          <div class="proj-num mono lang-en">P.02 — RAG · MULTILINGUAL</div>
           <div class="proj-title lang-fr">Assistant conversationnel pour l'aéroport Marrakech-Menara</div>
           <div class="proj-title lang-en">Conversational assistant for Marrakech-Menara Airport</div>
           <div class="proj-org lang-fr">Capstone — ONDA (Office National Des Aéroports)</div>
@@ -491,7 +537,7 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-num mono">P.02 — NLP</div>
+        <div class="proj-num mono">P.03 — NLP</div>
         <div class="proj-title lang-fr">Analyse de sentiment de critiques produits</div>
         <div class="proj-title lang-en">Product review sentiment analysis</div>
         <p class="proj-desc lang-fr">Pipeline sur 3.6M de critiques (FastText) : tokenization, lemmatisation, vectorisation TF-IDF, Régression Logistique optimisée via GridSearchCV. Déploiement d'une app Gradio pour prédictions en temps réel.</p>
@@ -502,8 +548,8 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-num mono lang-fr">P.03 — VISION · CNN</div>
-        <div class="proj-num mono lang-en">P.03 — VISION · CNN</div>
+        <div class="proj-num mono lang-fr">P.04 — VISION · CNN</div>
+        <div class="proj-num mono lang-en">P.04 — VISION · CNN</div>
         <div class="proj-title lang-fr">Détection de pneumonie sur radiographies</div>
         <div class="proj-title lang-en">Pneumonia detection from chest X-rays</div>
         <p class="proj-desc lang-fr">Modèles CNN (MobileNetV2, transfer learning, fine-tuning) pour la classification d'images médicales, avec interprétabilité des prédictions via Grad-CAM.</p>
@@ -515,8 +561,8 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-num mono lang-fr">P.04 — ML CLASSIQUE</div>
-        <div class="proj-num mono lang-en">P.04 — CLASSIC ML</div>
+        <div class="proj-num mono lang-fr">P.05 — ML CLASSIQUE</div>
+        <div class="proj-num mono lang-en">P.05 — CLASSIC ML</div>
         <div class="proj-title lang-fr">Prédiction du cancer du sein</div>
         <div class="proj-title lang-en">Breast cancer prediction</div>
         <p class="proj-desc lang-fr">Classification binaire avec comparaison d'algorithmes (Régression Logistique, Random Forest) et optimisation des hyperparamètres.</p>
@@ -526,8 +572,8 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-num mono lang-fr">P.05 — RÉGRESSION</div>
-        <div class="proj-num mono lang-en">P.05 — REGRESSION</div>
+        <div class="proj-num mono lang-fr">P.06 — RÉGRESSION</div>
+        <div class="proj-num mono lang-en">P.06 — REGRESSION</div>
         <div class="proj-title lang-fr">Prédiction du prix des vols</div>
         <div class="proj-title lang-en">Flight price prediction</div>
         <p class="proj-desc lang-fr">Feature engineering avancé (dates, aéroports, compagnies) et modèles de régression (RandomForestRegressor, XGBoost).</p>
@@ -538,8 +584,8 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-num mono lang-fr">P.06 — REINFORCEMENT LEARNING</div>
-        <div class="proj-num mono lang-en">P.06 — REINFORCEMENT LEARNING</div>
+        <div class="proj-num mono lang-fr">P.07 — REINFORCEMENT LEARNING</div>
+        <div class="proj-num mono lang-en">P.07 — REINFORCEMENT LEARNING</div>
         <div class="proj-title lang-fr">Gestion intelligente du trafic urbain</div>
         <div class="proj-title lang-en">Intelligent urban traffic management</div>
         <div class="proj-org lang-fr">Projet d'équipe — Module IAD &amp; SMA</div>
@@ -551,6 +597,16 @@
         <div class="tag-row" style="margin-bottom:10px;"><span class="tag">Python</span><span class="tag">Q-Learning</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div>
         <a class="proj-link lang-fr" href="https://github.com/badr-eddine1/Gestion-intelligente-du-trafic-urbain" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
         <a class="proj-link lang-en" href="https://github.com/badr-eddine1/Gestion-intelligente-du-trafic-urbain" target="_blank" rel="noopener">View code on GitHub ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num mono lang-fr">P.08 — MLOPS · DONNÉES MÉDICALES</div>
+        <div class="proj-num mono lang-en">P.08 — MLOPS · MEDICAL DATA</div>
+        <div class="proj-title lang-fr">FetoVision — pipeline données &amp; MLOps pour échographies fœtales</div>
+        <div class="proj-title lang-en">FetoVision — data &amp; MLOps pipeline for fetal ultrasounds</div>
+        <p class="proj-desc lang-fr">Pipeline de données pour 4 jeux d'échographies fœtales (HC18, FETAL_PLANES_DB, ACOUSLIC-AI, jeu africain) : catalogue versionné, téléchargement automatisé avec vérification MD5, découpages train/val/test groupés par patiente. Suivi des expériences (MLflow), export des modèles vers ONNX, notebook d'entraînement GPU pour l'équipe, et pipeline CI (GitHub Actions) avec audit de sécurité.</p>
+        <p class="proj-desc lang-en">Data pipeline for 4 fetal-ultrasound datasets (HC18, FETAL_PLANES_DB, ACOUSLIC-AI, an African dataset): versioned catalog, automated download with MD5 verification, patient-grouped train/val/test splits. Experiment tracking (MLflow), model export to ONNX, a GPU training notebook for the team, and a CI pipeline (GitHub Actions) with security auditing.</p>
+        <div class="tag-row"><span class="tag">DVC</span><span class="tag">MLflow</span><span class="tag">ONNX</span><span class="tag">PyTorch</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span></div>
       </div>
 
     </div>
@@ -593,7 +649,7 @@
     <div class="edu-grid">
       <div>
         <div class="edu-item">
-          <div class="edu-date mono">2023 — 2026</div>
+          <div class="edu-date mono">2023 — 2027</div>
           <div class="edu-title lang-fr">Élève ingénieur — Informatique, IA &amp; Data Science</div>
           <div class="edu-title lang-en">Engineering student — Computer Science, AI &amp; Data Science</div>
           <div class="edu-org">EMSI Marrakech (École Marocaine des Sciences de l'Ingénieur)</div>
@@ -618,6 +674,18 @@
           <li><b>Introduction à Unix</b> — Coursera</li>
           <li><b>Introduction to NoSQL Databases</b> — Coursera</li>
         </ul>
+        <div class="lang-row">
+          <div class="skill-cat-label lang-fr" style="margin-top:26px;">Langues</div>
+          <div class="skill-cat-label lang-en" style="margin-top:26px;">Languages</div>
+          <div class="tag-row">
+            <span class="tag lang-fr">Arabe — langue maternelle</span>
+            <span class="tag lang-en">Arabic — native</span>
+            <span class="tag lang-fr">Français — courant</span>
+            <span class="tag lang-en">French — fluent</span>
+            <span class="tag lang-fr">Anglais — intermédiaire</span>
+            <span class="tag lang-en">English — intermediate</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -628,8 +696,8 @@
     <div class="sheet-index lang-en">Contact</div>
     <div class="contact-box">
       <div>
-        <div class="avail-pill lang-fr"><span class="pulse"></span> Disponible à partir de février 2027 — PFE, 6 mois</div>
-        <div class="avail-pill lang-en"><span class="pulse"></span> Available from February 2027 — final internship, 6 months</div>
+        <div class="avail-pill lang-fr"><span class="pulse"></span> Disponible à partir de février 2027 — PFE, 4 à 5 mois</div>
+        <div class="avail-pill lang-en"><span class="pulse"></span> Available from February 2027 — final internship, 4 to 5 months</div>
         <h2 class="section-title display lang-fr" style="margin-bottom:10px;">Discutons de votre projet.</h2>
         <h2 class="section-title display lang-en" style="margin-bottom:10px;">Let's talk about your project.</h2>
         <p class="about-text lang-fr" style="font-size:15px;">Ouvert aux échanges autour de l'IA appliquée, des systèmes LLM/RAG, et de l'ingénierie de données. Mobile sur le territoire national, permis B.</p>
@@ -652,52 +720,8 @@
   <span class="lang-en">AIT BEN IJJA BADR-EDDINE — AI &amp; Data Science Portfolio — Marrakech, Morocco</span>
 </footer>
 
-<script>
-(function(){
-  var root = document.documentElement;
-  var themeBtn = document.getElementById('theme-toggle');
-  var langBtn = document.getElementById('lang-toggle');
+<button id="back-to-top" class="icon-btn back-to-top" type="button" aria-label="Retour en haut de page" title="Retour en haut">↑</button>
 
-  function getStored(key){
-    try { return localStorage.getItem(key); } catch(e){ return null; }
-  }
-  function setStored(key, val){
-    try { localStorage.setItem(key, val); } catch(e){}
-  }
-
-  // THEME
-  var storedTheme = getStored('badr-portfolio-theme');
-  if(storedTheme === 'light' || storedTheme === 'dark'){
-    root.setAttribute('data-theme', storedTheme);
-  }
-  themeBtn.addEventListener('click', function(){
-    var current = root.getAttribute('data-theme');
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var effectiveDark = current ? current === 'dark' : prefersDark;
-    var next = effectiveDark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    setStored('badr-portfolio-theme', next);
-  });
-
-  // LANGUAGE
-  var storedLang = getStored('badr-portfolio-lang');
-  function applyLang(lang){
-    if(lang === 'en'){
-      root.setAttribute('data-lang', 'en');
-      langBtn.textContent = 'FR';
-    } else {
-      root.removeAttribute('data-lang');
-      langBtn.textContent = 'EN';
-    }
-  }
-  applyLang(storedLang === 'en' ? 'en' : 'fr');
-  langBtn.addEventListener('click', function(){
-    var isEn = root.getAttribute('data-lang') === 'en';
-    var next = isEn ? 'fr' : 'en';
-    applyLang(next);
-    setStored('badr-portfolio-lang', next);
-  });
-})();
-</script>
+<script src="script.js" defer></script>
 </body>
 </html>
